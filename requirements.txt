@@ -1,0 +1,10 @@
+opencv-python>=4.8.0
+mediapipe>=0.10.0
+numpy>=1.24.0
+
+# Für virtuelle Kamera (optional, aber empfohlen):
+# Zuerst OBS Studio + OBS Virtual Camera installieren:
+# https://obsproject.com/
+# Dann:
+pyvirtualcam>=0.10.0
+sounddevice
