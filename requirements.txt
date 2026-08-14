@@ -1,10 +1,26 @@
-opencv-python>=4.8.0
-mediapipe>=0.10.0
-numpy>=1.24.0
+# WICHTIG: mediapipe 0.10.21 verlangt selbst opencv-contrib-python als
+# feste Abhaengigkeit (siehe deren Requires-Dist). Wenn zusaetzlich noch
+# opencv-python installiert wird, ueberschreiben sich beide Pakete dieselben
+# nativen DLLs im selben Ordner - das hat bei uns zu zufaelligen Abstuerzen
+# (STATUS_HEAP_CORRUPTION, ntdll.dll Access Violation) gefuehrt. Deshalb NUR
+# opencv-contrib-python installieren, kein separates opencv-python daneben.
+opencv-contrib-python==4.11.0.86
 
-# Für virtuelle Kamera (optional, aber empfohlen):
-# Zuerst OBS Studio + OBS Virtual Camera installieren:
+# Gepinnt auf 0.10.21 (die letzte Version mit der alten, kompilierten
+# _framework_bindings.pyd-Anbindung statt der neuen ctypes/SerialDispatcher-
+# Anbindung ab 1.0.0). Nicht zwingend die Ursache der Abstuerze (siehe unten,
+# vermutlich eher pyvirtualcam) - aber bewaehrt, daher erstmal nicht anfassen.
+mediapipe==0.10.21
+numpy<2   # mediapipe 0.10.21 verlangt numpy<2
+
+# Fuer virtuelle Kamera:
+# Zuerst OBS Studio + OBS Virtual Camera installieren (moeglichst aktuell
+# halten - alte OBS-Versionen als Absturzursache mit pyvirtualcam beobachtet):
 # https://obsproject.com/
 # Dann:
-pyvirtualcam>=0.10.0
+pyvirtualcam
 sounddevice
+
+# Fuer soundboard.py:
+keyboard
+pygame

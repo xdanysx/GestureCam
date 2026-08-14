@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/Scripts/python.exe -X faulthandler \"C:\\\\Users\\\\danie\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\d--Daniel-Projects-GestureCam\\\\579e49ae-5812-4e8d-bb56-d71670597ac4\\\\scratchpad\\\\repro3.py\" 200)",
+      "Bash(powershell -Command 'Get-ItemProperty '\\\\''HKLM:\\\\SOFTWARE\\\\WOW6432Node\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Uninstall\\\\*'\\\\'' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like '\\\\''*OBS*'\\\\'' } | Select-Object DisplayName, DisplayVersion')"
+    ]
+  }
+}
